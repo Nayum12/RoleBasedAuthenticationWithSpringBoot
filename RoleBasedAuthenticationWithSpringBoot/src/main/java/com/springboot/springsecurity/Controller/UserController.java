@@ -24,7 +24,7 @@ public class UserController {
 		String password = userdto.getPassword();
 		String role = service.getUserRole(username, password);
 		String message = null;
-		if((role.equals("invalid") || role.equals("incorrect"))) {
+		if(!(role.equals("invalid") || role.equals("incorrect"))) {
 			if(role.equals("user")) {
 				message = service.userResponce(username);
 			}
